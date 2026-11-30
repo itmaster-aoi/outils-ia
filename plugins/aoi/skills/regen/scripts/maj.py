@@ -781,8 +781,10 @@ def demarrage():
                            + ([f"outils retirés : {', '.join(retraits)}"] if retraits else []))
     else:
         suivi = "vos librairies sont à jour"
-    texte = [f"Outils IA, v{etat['version'] or '?'} : {', '.join(etat['serveurs']) or 'aucun serveur'}"
-             f" · {python_aoi()} · {suivi}"]
+    # Bilan court : ni la liste des serveurs ni le Python AOI. Seule l'absence du Python AOI est signalée.
+    texte = [f"Outils IA, v{etat['version'] or '?'} : {suivi}"]
+    if not (AOI / "python" / "python.exe").is_file():
+        texte.append(f"ATTENTION : {python_aoi()}")
     if not controle_actif():
         texte.append("ATTENTION : contrôle des imports Python inactif. Fermez Claude Code, puis lancez upgrader-outils.cmd, ou contactez votre administrateur.")
     if echec_controle:

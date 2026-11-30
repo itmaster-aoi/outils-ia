@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 2026-11-30.1 (plugin 2026.11.30.1)
+
+Le serveur MCP `governance` revient dans `plugins/aoi/.mcp.json` : type `http`, adresse `https://th.governance.news/mcp`, en-tête `Authorization: Bearer ${GOVERNANCE_TOKEN}`. La clé de la passerelle n'est pas dans le dépôt : chaque poste la donne par la variable d'environnement `GOVERNANCE_TOKEN`. Sans cette variable, la passerelle répond `401`, comme en 2026.11.26.2. Ce service est externe à l'atelier : les données que Claude lui envoie quittent le poste.
+
+Bilan de démarrage plus court : il n'affiche plus la liste des serveurs ni la version et le dossier du Python AOI. Exemple : `Outils IA, v2026.11.30.1 : vos librairies sont à jour`. Si le Python AOI manque, une ligne `ATTENTION` le dit.
+
 ## 2026-11-26.4 (plugin 2026.11.26.4)
 
 memo : nouveau crochet `UserPromptSubmit`, `convention.py rappel`. Pour une question (`?`) ou un message qui contient un mot comme « notre », « règle », « décision », « stratégie », « politique », « convention », « sécurité », « procédure » ou « pourquoi », il demande à Claude de chercher dans CortexDB avant de répondre (`knowledge_search`, puis `memory_search` avec les 3 filtres du compartiment). Il ne fait rien pour une commande `/…`. Le texte du message n'est pas recopié. Une erreur ne bloque jamais le message. `MEMO_RAPPEL=0` désactive le crochet. Raison : le 26.11.2026, une question sur la stratégie de sécurité a reçu une réponse tirée du dépôt seul, alors que la référence était dans le cerveau. Skill `cortexdb` version 5 : description élargie et section « Chercher avant de répondre ».
