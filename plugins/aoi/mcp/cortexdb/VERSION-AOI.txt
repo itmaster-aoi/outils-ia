@@ -1,9 +1,10 @@
 Origine      : https://github.com/liliang-cn/cortexdb (fork de référence https://github.com/itmaster-aoi/cortexdb, resté à v2.139.1)
-Étiquette    : v2.170.0
-Commit       : a1d839f1ca6c26d7664506439597b7e0e6a48b36
-Version      : 2.170.0
-Importé le   : 24.11.2026
+Étiquette    : v2.179.0
+Commit       : 586fb2848b5eb9bdc78e3214aad63dad4672d4c9
+Version      : 2.179.0
+Importé le   : 01.12.2026
 Repris       : plugins/cortexdb/commands/remember.md, plugins/cortexdb/commands/recall.md, LICENSE
+               (inchangés chez l'auteur entre v2.170.0 et v2.179.0)
 Adaptations  : recall.md et remember.md : une phrase sur le compartiment des mémoires de la convention de l'atelier
                (scope=user, user_id = login Windows, namespace=assistant). Générés : README.md, ce fichier.
 Hors import  : serveur (archive cortexdb-server), skills/cortexdb (écrite pour ce plugin).

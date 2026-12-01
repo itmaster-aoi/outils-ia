@@ -4,7 +4,7 @@ description: Mémoire durable de l'utilisateur dans CortexDB (serveur plugin:aoi
 ---
 
 <!-- Skill de ce dépôt, version 5 du 26.11.2026 (version 4 du 24.11.2026) : identifiants, métadonnées et compartiment des mémoires
-     selon la convention du composant memo (plugin aoi). Le serveur et les commandes viennent de liliang-cn/cortexdb v2.170.0 :
+     selon la convention du composant memo (plugin aoi). Le serveur et les commandes viennent de liliang-cn/cortexdb v2.179.0 :
      voir plugins/aoi/mcp/cortexdb/README.md et VERSION-AOI.txt. -->
 
 # CortexDB : mémoire durable

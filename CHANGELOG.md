@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 2026-12-01.1 (plugin 2026.12.01.1)
+
+Serveur MCP `cortexdb` 2.179.0 (avant : 2.170.0). Binaire `cortexdb-mcp-windows-amd64.exe` de `liliang-cn/cortexdb` `v2.179.0`, empreinte conforme au `.sha256` publié, livré par l'archive `cortexdb-server-2.179.0`. Les commandes `/aoi:recall` et `/aoi:remember` et la licence sont inchangées chez l'auteur depuis 2.170.0. Changements de l'auteur qui touchent l'atelier : en mode lexical, rien ; avec un service de vecteurs, la recherche `auto` parcourt le graphe depuis les résultats vectoriels (2.173.0, 2.174.0) ; `knowledge_search` garde les documents qu'un filtre de métadonnées admet (2.179.0) ; une commande `cortexdb` en ligne de commande existe (2.171.0), le plugin ne la livre pas. Aucun changement incompatible annoncé. Voir `VERSIONS.md`.
+
+Tests : `test_dossiers_aoi.py` lit la version du serveur dans `cortexdb-server-aoi.json`, comme `lancer.py`, au lieu de la fixer en dur.
+
 ## 2026-11-30.1 (plugin 2026.11.30.1)
 
 Le serveur MCP `governance` revient dans `plugins/aoi/.mcp.json` : type `http`, adresse `https://th.governance.news/mcp`, en-tête `Authorization: Bearer ${GOVERNANCE_TOKEN}`. La clé de la passerelle n'est pas dans le dépôt : chaque poste la donne par la variable d'environnement `GOVERNANCE_TOKEN`. Sans cette variable, la passerelle répond `401`, comme en 2026.11.26.2. Ce service est externe à l'atelier : les données que Claude lui envoie quittent le poste.
