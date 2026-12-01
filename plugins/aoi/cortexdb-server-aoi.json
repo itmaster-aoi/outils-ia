@@ -1,8 +1,8 @@
 {
-  "version": "2.170.0",
-  "url": "https://github.com/itmaster-aoi/outils-ia/releases/download/cortexdb-server-2.170.0/cortexdb-server-2.170.0.zip",
-  "sha256": "9962c14e97cde15a8e011be968781249870ce8c1812e064b0d6aad871ab1f872",
-  "taille": 13383508,
+  "version": "2.179.0",
+  "url": "https://github.com/itmaster-aoi/outils-ia/releases/download/cortexdb-server-2.179.0/cortexdb-server-2.179.0.zip",
+  "sha256": "a33e49149e25fb1250e09689f6b2fd34b977a757c7d1ff0f9cb0e8326766c134",
+  "taille": 13742831,
   "versionne": true,
   "exe": "cortexdb-mcp.exe"
 }
