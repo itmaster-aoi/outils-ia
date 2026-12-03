@@ -39,6 +39,8 @@ plugins/aoi/                      le plugin
   output-styles/
     ste.md                        style de sortie aoi:ste : rédaction technique simplifiée (ASD-STE100)
 tests/                            tests des scripts du plugin
+deploiement/commandes/            commandes données à l'IT, une par fichier (tests/test_commandes_porteur.py)
+.githooks/pre-push                contrôle des commandes avant chaque poussée (activer-pre-push.txt)
 VERSIONS.md                       versions des composants, sources et empreintes
 CHANGELOG.md                      journal des changements
 ```

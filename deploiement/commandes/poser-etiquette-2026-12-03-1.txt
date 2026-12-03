@@ -1,0 +1,8 @@
+# Poste IT de l'atelier, PowerShell 5.1, n'importe quel dossier.
+# Après la fusion : pose l'étiquette 2026-12-03.1 sur origin/main,
+# puis la pousse. Étiquette simple, sans publication GitHub.
+git -C C:\Users\lauro\Documents\IT\outils-ia fetch origin
+git -C C:\Users\lauro\Documents\IT\outils-ia `
+  tag 2026-12-03.1 origin/main
+git -C C:\Users\lauro\Documents\IT\outils-ia `
+  push origin 2026-12-03.1

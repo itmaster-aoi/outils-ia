@@ -59,14 +59,14 @@ Le niveau n'est pas un point d'arrêt : il est déclaré.
 
 1. Copie le dossier dans `%TEMP%\audit-<projet>\` :
 
-   ```
-   robocopy "<dossier>" "%TEMP%\audit-<projet>" /E /XJ /R:0 /W:0
-     /XD .git node_modules .venv secrets
-     /XF .env* *.pem *.key *.pfx *.p12 id_rsa* id_ed25519* credentials*.json
-         .npmrc .pypirc settings.local.json *.kdbx
+   ```powershell
+   robocopy "<dossier>" "$env:TEMP\audit-<projet>" /E /XJ /R:0 /W:0 `
+     /XD .git node_modules .venv secrets `
+     /XF .env* *.pem *.key *.pfx *.p12 id_rsa* id_ed25519* `
+     credentials*.json .npmrc .pypirc settings.local.json *.kdbx
    ```
 
-   `/XJ` exclut les liens symboliques et les jonctions. La commande est une seule ligne.
+   `/XJ` exclut les liens symboliques et les jonctions. Chaque ligne a 70 caractères au plus. Une ligne coupée finit par l'accent grave de PowerShell.
 
 2. Si la copie dure plus de 2 minutes, arrête-la. Demande à l'utilisateur de réduire le dossier.
 3. Cherche les secrets restants dans la copie avec Grep. Note seulement leur emplacement (`fichier:ligne`), jamais leur valeur (règle R5). Supprime ces fichiers de la copie.

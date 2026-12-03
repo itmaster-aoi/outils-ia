@@ -1,0 +1,9 @@
+# Poste IT de l'atelier, PowerShell 5.1, n'importe quel dossier.
+# Ouvre la PR de la branche feat/memo-security (plugin 2026.12.03.1),
+# avec le compte GitHub itmaster-aoi.
+$env:GH_TOKEN = gh auth token -u itmaster-aoi
+gh pr create -R itmaster-aoi/outils-ia `
+  -H feat/memo-security -B main `
+  -t "memo : audit de securite (/aoi:memo security)" `
+  -b "Plugin 2026.12.03.1. Voir CHANGELOG.md."
+Remove-Item Env:GH_TOKEN

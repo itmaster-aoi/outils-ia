@@ -17,6 +17,8 @@ Corrections après la relecture adverse du 2026-12-03 (10 failles, dont 1 critiq
 - version du socle contrôlée (1.3.1 ou suivante) ; dépôt public : rapport hors du dépôt ; suppression de la copie proposée.
 Risque restant, écrit dans le modèle de menace : un chemin écrit en dur dans le code audité n'est pas détourné.
 
+Commandes données à l'IT : nouveau dossier `deploiement/commandes/`, un fichier par commande (PowerShell 5.1, poste IT). `tests/test_commandes_porteur.py` contrôle chaque fichier : 70 caractères au plus par ligne, suite par l'accent grave, pas de `cd`, `git -C` avec un chemin absolu qui existe, `gh` avec le compte `itmaster-aoi`. Ses tests aval lui donnent des commandes fausses. Le crochet `.githooks/pre-push` lance ce test avant chaque poussée ; `activer-pre-push.txt` l'active. Chaque commande a sa copie dans kg-coding, `reference:deployment:command-<nom>`.
+
 Tests : nouveau `tests/test_audit_securite.py` (en-têtes des agents, outils permis, points d'arrêt, renvoi de la skill memo, corrections de la relecture, aucun crochet du plugin ne vise un outil des deux agents).
 
 ## 2026-12-01.1 (plugin 2026.12.01.1)

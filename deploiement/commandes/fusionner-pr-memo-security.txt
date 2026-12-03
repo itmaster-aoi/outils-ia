@@ -1,0 +1,8 @@
+# Poste IT de l'atelier, PowerShell 5.1, n'importe quel dossier.
+# Fusionne la PR de feat/memo-security dans main, supprime la branche
+# distante, puis met à jour la copie locale de main.
+$env:GH_TOKEN = gh auth token -u itmaster-aoi
+gh pr merge feat/memo-security -R itmaster-aoi/outils-ia `
+  --merge --delete-branch
+Remove-Item Env:GH_TOKEN
+git -C C:\Users\lauro\Documents\IT\outils-ia pull --ff-only
