@@ -8,7 +8,16 @@ Deux nouveaux agents :
 - `aoi:relecteur-securite` : relecture adverse et contresignature des rejets de failles critiques ou hautes. Outils : Read, Grep, Glob.
 - `aoi:attaquant-n1` : auto-attaque de niveau 1 sur une copie du dossier dans `%TEMP%`. Outils : Read, Grep, Glob, Bash. Sans MCP, Write ni Edit : le crochet miroir memo ne se déclenche pas.
 
-Tests : nouveau `tests/test_audit_securite.py` (en-têtes des agents, outils permis, points d'arrêt, renvoi de la skill memo).
+Corrections après la relecture adverse du 2026-12-03 (10 failles, dont 1 critique : l'attaquant exécute le code audité par Bash, sans bac à sable) :
+- chemin local `C:\` seulement, et aucun lien dans le dossier ni dans ses parents ;
+- copie de travail par `robocopy /XJ` (sans liens ni jonctions), avec exclusion des fichiers de secrets ; toute la suite travaille sur la copie ;
+- exécution du code audité sur la copie seulement, avec un environnement détourné (`USERPROFILE`, `HOME`, `APPDATA`, `CORTEXDB_PATH`), après l'accord de l'utilisateur ;
+- contrôle des cerveaux et des mémoires après l'attaque ;
+- 120 s au plus par commande, rien en arrière-plan ; sorties du code gardées dans `essais\` ;
+- version du socle contrôlée (1.3.1 ou suivante) ; dépôt public : rapport hors du dépôt ; suppression de la copie proposée.
+Risque restant, écrit dans le modèle de menace : un chemin écrit en dur dans le code audité n'est pas détourné.
+
+Tests : nouveau `tests/test_audit_securite.py` (en-têtes des agents, outils permis, points d'arrêt, renvoi de la skill memo, corrections de la relecture, aucun crochet du plugin ne vise un outil des deux agents).
 
 ## 2026-12-01.1 (plugin 2026.12.01.1)
 
