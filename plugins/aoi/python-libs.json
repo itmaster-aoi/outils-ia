@@ -1,7 +1,26 @@
 {
-  "version": "2026-10-16",
+  "version": "2026-12-03",
   "python_aoi": "2026-10-15",
   "paquets": [
+    {
+      "nom": "fastapi",
+      "version": "0.165.0",
+      "fichier": "fastapi-0.165.0-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/c4/c1/3b74c030262a1b38b1fee180f80b4007bbc11c9ac12028cb18c7bce
+  caec9/fastapi-0.165.0-py3-none-any.whl",
+      "sha256": "896f48462042bb4f162147eb8fac7e858753dc1f486765709baf105d70e4fc5b",
+      "taille": 159475,
+      "demande": true
+    },
+    {
+      "nom": "annotated-doc",
+      "version": "0.0.7",
+      "fichier": "annotated_doc-0.0.7-py3-none-any.whl",
+      "url": "https://files.pythonhosted.org/packages/5e/b1/9530d6bee606979d54501adcc767d958a38929827f11a524b0d93429d2ad/annotated_doc-0.0.7-py3-none-any.whl",
+      "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+      "taille": 5286,
+      "demande": false
+    },
     {
       "nom": "annotated_types",
       "version": "0.8.0",
@@ -243,7 +262,7 @@
       "url": "https://files.pythonhosted.org/packages/38/0c/b54a4fdd7f90a3af8b02ebc9ce6712c2c208b7926a2f7bad95c33ebbe943/uvicorn-0.54.0-py3-none-any.whl",
       "sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf",
       "taille": 87427,
-      "demande": false
+      "demande": true
     }
   ]
 }
