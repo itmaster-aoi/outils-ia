@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 2026-12-03.2 (plugin 2026.12.03.2)
+
+Liste blanche : `fastapi` et `uvicorn` sont acceptés, pour le serveur du projet `bookings`. Dossier de validation : `bookings\VALIDATION-LIBRAIRIES.md` (2026-12-03).
+
+Librairies du Python AOI : `python-libs` passe à la version `2026-12-03`. Deux roues nouvelles : `fastapi` 0.165.0 (demandée) et `annotated-doc` 0.0.7 (dépendance de `fastapi`). `uvicorn` 0.54.0, déjà présent comme dépendance de `mcp`, devient une librairie demandée. Aucun extra `[standard]`. La base OSV ne donne aucune vulnérabilité connue pour ces versions au 2026-12-03.
+
 ## 2026-12-03.1 (plugin 2026.12.03.1)
 
 memo : nouvel argument `/aoi:memo security [dossier]`, audit de sécurité d'un dossier de code selon le socle de tests et de sécurité de l'atelier (v1.3.1). Sans dossier, la commande audite le dossier de travail de la session. Procédure dans `skills/memo/audit-securite.md` : garde-fous, inventaire, niveau choisi par les critères N1 et déclaré, relecture adverse, auto-attaque de niveau 1, tri, porte de publication, rapport et bilan avec l'accord de l'utilisateur. Le socle est lu dans le cerveau local (copie du paquet `socle-securite`), sinon dans kg-coding. Aucune signature de l'IT : la commande ne lance jamais un red-teaming de niveau 2 ou 3, elle le note comme point ouvert.
