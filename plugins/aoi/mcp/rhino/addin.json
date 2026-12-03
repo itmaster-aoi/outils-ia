@@ -8,7 +8,7 @@
       "version_min": {
         "registre": "HKLM/SOFTWARE/McNeel/Rhinoceros/8.0/Install",
         "valeur": "Version",
-        "min": "8.32"
+        "min": "8.0"
       },
       "archive": {
         "version": "2026-10-12",

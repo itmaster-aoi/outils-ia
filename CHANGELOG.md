@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 2026-12-03.3 (plugin 2026.12.03.3)
+
+Rhino : l'add-in `rhinomcp` s'installe dès Rhino 8.0. La limite 8.32 bloquait `upgrader-outils.cmd` sur les postes moins à jour.
+
 ## 2026-12-03.2 (plugin 2026.12.03.2)
 
 Liste blanche : `fastapi` et `uvicorn` sont acceptés, pour le serveur du projet `bookings`. Dossier de validation : `bookings\VALIDATION-LIBRAIRIES.md` (2026-12-03).
