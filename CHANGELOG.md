@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 2026-12-03.4 (plugin 2026.12.03.4)
+
+Librairies du Python AOI : `python-libs.json` est de nouveau lisible. Un saut de ligne coupait l'URL de `fastapi`, et `archives_aoi.py` affichait `ÉCHEC : fiche illisible python-libs.json`. Le contenu de la fiche ne change pas.
+
 ## 2026-12-03.3 (plugin 2026.12.03.3)
 
 Rhino : l'add-in `rhinomcp` s'installe dès Rhino 8.0. La limite 8.32 bloquait `upgrader-outils.cmd` sur les postes moins à jour.
