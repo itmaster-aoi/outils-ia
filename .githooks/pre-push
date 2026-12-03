@@ -1,0 +1,10 @@
+#!/bin/sh
+# Avant chaque poussée : contrôle des commandes données à l'IT
+# (rule:method:command-in-tested-file-and-separate-node).
+# Activation : deploiement/commandes/activer-pre-push.txt
+R="$(git rev-parse --show-toplevel)"
+"$R/plugins/aoi/controle/runtime/python.exe" \
+  "$R/tests/test_commandes_porteur.py" >/dev/null || {
+  echo "pre-push : tests/test_commandes_porteur.py échoue." >&2
+  exit 1
+}

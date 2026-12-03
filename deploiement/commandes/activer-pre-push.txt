@@ -1,0 +1,5 @@
+# Poste IT de l'atelier, PowerShell 5.1, n'importe quel dossier.
+# Une fois par clone : active le crochet .githooks/pre-push, qui lance
+# tests/test_commandes_porteur.py avant chaque poussée.
+git -C C:\Users\lauro\Documents\IT\outils-ia `
+  config core.hooksPath .githooks

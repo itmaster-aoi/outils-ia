@@ -1,5 +1,26 @@
 # Journal des changements
 
+## 2026-12-03.1 (plugin 2026.12.03.1)
+
+memo : nouvel argument `/aoi:memo security [dossier]`, audit de sécurité d'un dossier de code selon le socle de tests et de sécurité de l'atelier (v1.3.1). Sans dossier, la commande audite le dossier de travail de la session. Procédure dans `skills/memo/audit-securite.md` : garde-fous, inventaire, niveau choisi par les critères N1 et déclaré, relecture adverse, auto-attaque de niveau 1, tri, porte de publication, rapport et bilan avec l'accord de l'utilisateur. Le socle est lu dans le cerveau local (copie du paquet `socle-securite`), sinon dans kg-coding. Aucune signature de l'IT : la commande ne lance jamais un red-teaming de niveau 2 ou 3, elle le note comme point ouvert.
+
+Deux nouveaux agents :
+- `aoi:relecteur-securite` : relecture adverse et contresignature des rejets de failles critiques ou hautes. Outils : Read, Grep, Glob.
+- `aoi:attaquant-n1` : auto-attaque de niveau 1 sur une copie du dossier dans `%TEMP%`. Outils : Read, Grep, Glob, Bash. Sans MCP, Write ni Edit : le crochet miroir memo ne se déclenche pas.
+
+Corrections après la relecture adverse du 2026-12-03 (10 failles, dont 1 critique : l'attaquant exécute le code audité par Bash, sans bac à sable) :
+- chemin local `C:\` seulement, et aucun lien dans le dossier ni dans ses parents ;
+- copie de travail par `robocopy /XJ` (sans liens ni jonctions), avec exclusion des fichiers de secrets ; toute la suite travaille sur la copie ;
+- exécution du code audité sur la copie seulement, avec un environnement détourné (`USERPROFILE`, `HOME`, `APPDATA`, `CORTEXDB_PATH`), après l'accord de l'utilisateur ;
+- contrôle des cerveaux et des mémoires après l'attaque ;
+- 120 s au plus par commande, rien en arrière-plan ; sorties du code gardées dans `essais\` ;
+- version du socle contrôlée (1.3.1 ou suivante) ; dépôt public : rapport hors du dépôt ; suppression de la copie proposée.
+Risque restant, écrit dans le modèle de menace : un chemin écrit en dur dans le code audité n'est pas détourné.
+
+Commandes données à l'IT : nouveau dossier `deploiement/commandes/`, un fichier par commande (PowerShell 5.1, poste IT). `tests/test_commandes_porteur.py` contrôle chaque fichier : 70 caractères au plus par ligne, suite par l'accent grave, pas de `cd`, `git -C` avec un chemin absolu qui existe, `gh` avec le compte `itmaster-aoi`. Ses tests aval lui donnent des commandes fausses. Le crochet `.githooks/pre-push` lance ce test avant chaque poussée ; `activer-pre-push.txt` l'active. Chaque commande a sa copie dans kg-coding, `reference:deployment:command-<nom>`.
+
+Tests : nouveau `tests/test_audit_securite.py` (en-têtes des agents, outils permis, points d'arrêt, renvoi de la skill memo, corrections de la relecture, aucun crochet du plugin ne vise un outil des deux agents).
+
 ## 2026-12-01.1 (plugin 2026.12.01.1)
 
 Serveur MCP `cortexdb` 2.179.0 (avant : 2.170.0). Binaire `cortexdb-mcp-windows-amd64.exe` de `liliang-cn/cortexdb` `v2.179.0`, empreinte conforme au `.sha256` publié, livré par l'archive `cortexdb-server-2.179.0`. Les commandes `/aoi:recall` et `/aoi:remember` et la licence sont inchangées chez l'auteur depuis 2.170.0. Changements de l'auteur qui touchent l'atelier : en mode lexical, rien ; avec un service de vecteurs, la recherche `auto` parcourt le graphe depuis les résultats vectoriels (2.173.0, 2.174.0) ; `knowledge_search` garde les documents qu'un filtre de métadonnées admet (2.179.0) ; une commande `cortexdb` en ligne de commande existe (2.171.0), le plugin ne la livre pas. Aucun changement incompatible annoncé. Voir `VERSIONS.md`.
