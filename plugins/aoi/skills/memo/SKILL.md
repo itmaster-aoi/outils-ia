@@ -1,6 +1,6 @@
 ---
 name: memo
-description: Convention de nommage commune des cerveaux CortexDB de l'atelier oï (composant memo du plugin aoi). Utiliser avant toute écriture dans CortexDB (memory_save, knowledge_save, ingest_document, knowledge_update), quand un crochet refuse une écriture « Convention CortexDB », ou quand l'utilisateur demande quel identifiant, quelle nature ou quel thème donner à une note. Pour analyser ou migrer un cerveau entier, utiliser l'agent aoi:memo-analyse.
+description: Convention de nommage commune des cerveaux CortexDB de l'atelier oï (composant memo du plugin aoi). Utiliser avant toute écriture dans CortexDB (memory_save, knowledge_save, ingest_document, knowledge_update), quand un crochet refuse une écriture « Convention CortexDB », ou quand l'utilisateur demande quel identifiant, quelle nature ou quel thème donner à une note. Utiliser aussi pour /aoi:memo security [dossier] : audit de sécurité d'un dossier de code selon le socle de tests et de sécurité de l'atelier. Pour analyser ou migrer un cerveau entier, utiliser l'agent aoi:memo-analyse.
 ---
 
 # Convention CortexDB de l'atelier
@@ -9,6 +9,10 @@ Le composant memo du plugin aoi garde une convention commune à tous les cerveau
 
 La convention elle-même est dans le fichier `memo/convention.yaml` de ce plugin. Lis ce fichier pour connaître les listes à jour : natures, natures datées, thèmes, producteurs. Ne recopie jamais ces listes de mémoire.
 
+## Argument security
+
+Si `/aoi:memo` est lancé avec l'argument `security`, suis la procédure du fichier `audit-securite.md` de cette skill. Le texte après `security` est le dossier à auditer. Sans dossier, audite le dossier de travail de la session.
+
 ## Lancement sans demande précise
 
 Si `/aoi:memo` (ou `/memo`) est lancé sans demande précise, pose une seule question : « Que voulez-vous faire avec la mémoire centrale ? ». Propose ces choix, dans cet ordre :
@@ -16,6 +20,7 @@ Si `/aoi:memo` (ou `/memo`) est lancé sans demande précise, pose une seule que
 1. **Écrire un élément** : suis la section « Écrire un élément ».
 2. **Ingérer une mémoire dossier** : demande « tout » (tous les projets) ou le chemin d'un projet, puis suis la commande `/aoi:memo-importer` avec cette réponse. Ne devine pas la réponse. Pour « tout », la commande demande une confirmation avant de lancer la liste, puis montre la liste avant d'ingérer.
 3. **Analyser ou migrer un cerveau** : passe la main à l'agent aoi:memo-analyse.
+4. **Auditer la sécurité d'un dossier** : suis la section « Argument security ».
 
 Ne propose pas « corriger un refus » : un refus du crochet se corrige au moment où il arrive (section « Quand le crochet refuse »).
 

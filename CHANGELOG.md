@@ -1,5 +1,15 @@
 # Journal des changements
 
+## 2026-12-03.1 (plugin 2026.12.03.1)
+
+memo : nouvel argument `/aoi:memo security [dossier]`, audit de sécurité d'un dossier de code selon le socle de tests et de sécurité de l'atelier (v1.3.1). Sans dossier, la commande audite le dossier de travail de la session. Procédure dans `skills/memo/audit-securite.md` : garde-fous, inventaire, niveau choisi par les critères N1 et déclaré, relecture adverse, auto-attaque de niveau 1, tri, porte de publication, rapport et bilan avec l'accord de l'utilisateur. Le socle est lu dans le cerveau local (copie du paquet `socle-securite`), sinon dans kg-coding. Aucune signature de l'IT : la commande ne lance jamais un red-teaming de niveau 2 ou 3, elle le note comme point ouvert.
+
+Deux nouveaux agents :
+- `aoi:relecteur-securite` : relecture adverse et contresignature des rejets de failles critiques ou hautes. Outils : Read, Grep, Glob.
+- `aoi:attaquant-n1` : auto-attaque de niveau 1 sur une copie du dossier dans `%TEMP%`. Outils : Read, Grep, Glob, Bash. Sans MCP, Write ni Edit : le crochet miroir memo ne se déclenche pas.
+
+Tests : nouveau `tests/test_audit_securite.py` (en-têtes des agents, outils permis, points d'arrêt, renvoi de la skill memo).
+
 ## 2026-12-01.1 (plugin 2026.12.01.1)
 
 Serveur MCP `cortexdb` 2.179.0 (avant : 2.170.0). Binaire `cortexdb-mcp-windows-amd64.exe` de `liliang-cn/cortexdb` `v2.179.0`, empreinte conforme au `.sha256` publié, livré par l'archive `cortexdb-server-2.179.0`. Les commandes `/aoi:recall` et `/aoi:remember` et la licence sont inchangées chez l'auteur depuis 2.170.0. Changements de l'auteur qui touchent l'atelier : en mode lexical, rien ; avec un service de vecteurs, la recherche `auto` parcourt le graphe depuis les résultats vectoriels (2.173.0, 2.174.0) ; `knowledge_search` garde les documents qu'un filtre de métadonnées admet (2.179.0) ; une commande `cortexdb` en ligne de commande existe (2.171.0), le plugin ne la livre pas. Aucun changement incompatible annoncé. Voir `VERSIONS.md`.

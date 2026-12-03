@@ -27,10 +27,12 @@ plugins/aoi/                      le plugin
   memo/                           convention de nommage des cerveaux CortexDB : convention.yaml, script convention.py
   agents/
     memo-analyse.md               agent aoi:memo-analyse (analyse d'un cerveau, migration préparée)
+    relecteur-securite.md         agent aoi:relecteur-securite (relecture adverse, /aoi:memo security)
+    attaquant-n1.md               agent aoi:attaquant-n1 (auto-attaque de niveau 1, /aoi:memo security)
   skills/
     adhd/                         idéation en parallèle
     cortexdb/                     mémoire durable de l'utilisateur
-    memo/                         /aoi:memo : convention de nommage des cerveaux CortexDB
+    memo/                         /aoi:memo : convention de nommage des cerveaux CortexDB ; /aoi:memo security : audit de sécurité
     d5-lite-rhino/                pilotage de D5 Lite dans Rhino 8
     graphify/                     graphe de connaissances d'un dossier
     regen/scripts/                mise à jour du plugin et des archives (maj.py)
