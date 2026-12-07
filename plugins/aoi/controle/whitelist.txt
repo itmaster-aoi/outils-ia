@@ -55,3 +55,21 @@ win32gui
 win32process
 win32file
 win32clipboard
+
+# Atlas des algorithmes (atlas_algo, 07.12.2026)
+scipy             # pip : scipy
+umap              # pip : umap-learn
+openTSNE          # pip : openTSNE
+leidenalg         # pip : leidenalg (licence GPL-3.0)
+igraph            # pip : igraph (licence GPL-2.0)
+array_api_strict  # pip : array-api-strict
+pytest            # pip : pytest
+faiss             # pip : faiss-cpu
+ot                # pip : POT
+pydiffmap         # pip : pydiffmap
+minisom           # pip : MiniSom
+pynndescent       # pip : pynndescent
+pacmap            # pip : pacmap
+trimap            # pip : trimap
+node2vec          # pip : node2vec
+gensim            # pip : gensim (licence LGPL-2.1)

@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 2026-12-07.1 (plugin 2026.12.07.1)
+
+Liste blanche : 16 noms d'import sont acceptés, pour le projet `atlas_algo` (atlas des algorithmes) : `scipy`, `umap`, `openTSNE`, `leidenalg`, `igraph`, `array_api_strict`, `pytest`, `faiss`, `ot`, `pydiffmap`, `minisom`, `pynndescent`, `pacmap`, `trimap`, `node2vec`, `gensim`. Ils servent dans le `.venv` du projet, pas dans le Python AOI : `python-libs` ne change pas. Licences à noter : `leidenalg` (GPL-3.0), `igraph` (GPL-2.0), `gensim` (LGPL-2.1). Les versions exactes et l'audit de vulnérabilités restent à écrire dans `VERSIONS.md` du projet.
+
 ## 2026-12-03.4 (plugin 2026.12.03.4)
 
 Librairies du Python AOI : `python-libs.json` est de nouveau lisible. Un saut de ligne coupait l'URL de `fastapi`, et `archives_aoi.py` affichait `ÉCHEC : fiche illisible python-libs.json`. Le contenu de la fiche ne change pas.
