@@ -1,5 +1,9 @@
 # Journal des changements
 
+## 2026-12-07.2 (plugin 2026.12.07.2)
+
+Liste blanche : `pecanpy` remplace `node2vec`. Les versions de `node2vec` compatibles avec gensim 4 (0.4.4 à 0.5.0) exigent `numpy<2.0.0` ; `pecanpy` 2.0.9 accepte numpy 2. `trimap` reste inscrit mais ne s'installe pas : sa dépendance `annoy` n'a pas de roue pour Windows et demande un compilateur C++.
+
 ## 2026-12-07.1 (plugin 2026.12.07.1)
 
 Liste blanche : 16 noms d'import sont acceptés, pour le projet `atlas_algo` (atlas des algorithmes) : `scipy`, `umap`, `openTSNE`, `leidenalg`, `igraph`, `array_api_strict`, `pytest`, `faiss`, `ot`, `pydiffmap`, `minisom`, `pynndescent`, `pacmap`, `trimap`, `node2vec`, `gensim`. Ils servent dans le `.venv` du projet, pas dans le Python AOI : `python-libs` ne change pas. Licences à noter : `leidenalg` (GPL-3.0), `igraph` (GPL-2.0), `gensim` (LGPL-2.1). Les versions exactes et l'audit de vulnérabilités restent à écrire dans `VERSIONS.md` du projet.

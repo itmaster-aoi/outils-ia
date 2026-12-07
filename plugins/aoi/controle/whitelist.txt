@@ -71,5 +71,5 @@ minisom           # pip : MiniSom
 pynndescent       # pip : pynndescent
 pacmap            # pip : pacmap
 trimap            # pip : trimap
-node2vec          # pip : node2vec
+pecanpy           # pip : pecanpy (node2vec, Liu et Krishnan 2021)
 gensim            # pip : gensim (licence LGPL-2.1)
